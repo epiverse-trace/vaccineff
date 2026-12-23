@@ -4,16 +4,16 @@
 \alias{plot_loglog}
 \title{Plot Log-Log Test for Proportional Hazards Hypothesis}
 \usage{
-plot_loglog(cox_model_prediction)
+plot_loglog(km)
 }
 \arguments{
-\item{cox_model_prediction}{Prediction from Cox model.}
+\item{km}{Kaplan-Meier estimation created with \code{km_model}.}
 }
 \value{
 Log-log plot.
 }
 \description{
-This function uses the return from the Cox model
+This function uses the Kaplan-Meier survival estimation
 to create a log-log plot.
 }
 \keyword{internal}

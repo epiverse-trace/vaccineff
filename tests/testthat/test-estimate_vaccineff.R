@@ -54,3 +54,19 @@ test_that("`plot.vaccineff`: basic expectations", {
   expect_identical(plt$labels$y, "Survival probability")
   expect_s3_class(plt, "ggplot")
 })
+
+test_that("`plot.vaccineff`: loglog plot reflects KM non-proportionality", {
+  plt <- plot.vaccineff(ve, type = "loglog")
+  km <- ve$kaplan_meier
+
+  expect_identical(levels(plt$data$strata), c("v", "u"))
+  expect_equal(plt$data$loglog, -log(-log(km$surv)))
+
+  v_rows <- plt$data[plt$data$strata == "v", ]
+  u_rows <- plt$data[plt$data$strata == "u", ]
+  merged <- merge(v_rows, u_rows, by = "time", suffixes = c("_v", "_u"))
+  gap <- merged$loglog_v - merged$loglog_u
+  finite_gaps <- gap[is.finite(gap)]
+
+  expect_gt(length(unique(round(finite_gaps, 4))), 1L)
+})

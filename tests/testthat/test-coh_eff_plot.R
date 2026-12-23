@@ -26,8 +26,16 @@ output <- capture_warnings(estimate_vaccineff(vaccineff_data, at = 180))
 ve <- output$result
 
 #### Tests for plot_loglog() ####
-# This test wil be added after refactoring plot_loglog
-# using Cox model prediction
+test_that("`plot_loglog`: plots Kaplan-Meier log-log curves", {
+  plt <- plot_loglog(km = ve$kaplan_meier)
+
+  expect_s3_class(plt, "ggplot")
+  expect_identical(plt$labels$x, "Log[Time to event] (Days)")
+  expect_identical(plt$labels$y, "-Log[-Log[Surv.]]")
+  expect_identical(levels(plt$data$strata), c("v", "u"))
+  expect_equal(plt$data$logtime, log(ve$kaplan_meier$time))
+  expect_equal(plt$data$loglog, -log(-log(ve$kaplan_meier$surv)))
+})
 
 #### Tests for plot_survival() ####
 # test to test default options
